@@ -12,7 +12,7 @@ def connect():
     conn.row_factory = sqlite3.Row
     return conn
 
-
+# ================= CREATE TABLES =================
 def create_tables():
 
     db = connect()
@@ -60,12 +60,14 @@ def create_tables():
         FOREIGN KEY (slot_id) REFERENCES PARKING_SLOTS(slot_id)
     )
     """)
+# امنع استخدام نفس الركنة في نفس الوقت
 
     cr.execute("""
     CREATE UNIQUE INDEX IF NOT EXISTS unique_active_slot
     ON PARKING_RECORDS(slot_id)
     WHERE exit_time IS NULL
     """)
+# امنع ركن نفس العربية في كذا ركنة في نفس الوقت
 
     cr.execute("""
     CREATE UNIQUE INDEX IF NOT EXISTS unique_active_car
