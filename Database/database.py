@@ -1,10 +1,4 @@
 import sqlite3
-import os
-
-DB_PATH = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)),
-    "parking.db"
-)
 
 def connect():
     conn = sqlite3.connect(DB_PATH)
@@ -60,12 +54,14 @@ def create_tables():
         FOREIGN KEY (slot_id) REFERENCES PARKING_SLOTS(slot_id)
     )
     """)
+# امنع استخدام نفس الركنة في نفس الوقت
 
     cr.execute("""
     CREATE UNIQUE INDEX IF NOT EXISTS unique_active_slot
     ON PARKING_RECORDS(slot_id)
     WHERE exit_time IS NULL
     """)
+# امنع ركن نفس العربية في كذا ركنة في نفس الوقت
 
     cr.execute("""
     CREATE UNIQUE INDEX IF NOT EXISTS unique_active_car
